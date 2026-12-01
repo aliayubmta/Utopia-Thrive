@@ -1,0 +1,6 @@
+{
+  "name": "Utopia Thrive",
+  "description": "Utopia Thrive helps individuals and organisations thrive through recruitment, HR consultancy, career mentorship and professional development in Uganda.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
