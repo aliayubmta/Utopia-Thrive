@@ -8,8 +8,8 @@ interface LogoProps {
   compactOnMobile?: boolean;
 }
 
-export const OFFICIAL_LOGO_SRC = '/assets/aistudio/utopia-logo-official.png';
-export const OFFICIAL_MARK_SRC = '/assets/aistudio/utopia-logo-mark.png';
+export const OFFICIAL_LOGO_SRC = `${import.meta.env.BASE_URL}assets/aistudio/utopia-logo-official.png`;
+export const OFFICIAL_MARK_SRC = `${import.meta.env.BASE_URL}assets/aistudio/utopia-logo-mark.png`;
 
 export const Logo: React.FC<LogoProps> = ({
   variant = 'horizontal',

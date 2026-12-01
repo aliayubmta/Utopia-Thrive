@@ -160,11 +160,20 @@ export const APPROACH_STEPS: ApproachStep[] = [
   },
 ];
 
+const publicAsset = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
 export const IMAGES = {
   heroCollaboration:
-    '/assets/aistudio/Gemini_Generated_Image_ecaeb1ecaeb1ecae.jpg_31544f81.jpeg',
+    publicAsset(
+      '/assets/aistudio/Gemini_Generated_Image_ecaeb1ecaeb1ecae.jpg_31544f81.jpeg',
+    ),
   aboutMentorship:
-    '/assets/aistudio/Gemini_Generated_Image_5yjbu15yjbu15yjb.jpg_b62a274f.jpeg',
+    publicAsset(
+      '/assets/aistudio/Gemini_Generated_Image_5yjbu15yjbu15yjb.jpg_b62a274f.jpeg',
+    ),
   leadershipWorkshop:
-    '/assets/aistudio/Gemini_Generated_Image_q9u2vxq9u2vxq9u2.jpg_cae38bce.jpeg',
+    publicAsset(
+      '/assets/aistudio/Gemini_Generated_Image_q9u2vxq9u2vxq9u2.jpg_cae38bce.jpeg',
+    ),
 } as const;
