@@ -1,37 +1,38 @@
 import React, { useState } from 'react';
-import { ArrowDown, Users } from 'lucide-react';
+import {
+  ArrowRight,
+  Users,
+  Compass,
+  ShieldCheck,
+  TrendingUp,
+} from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
-import { COMPANY, IMAGES } from '../data/utopiaData';
-import { OFFICIAL_MARK_SRC } from './Logo';
+import { IMAGES } from '../data/utopiaData';
 
 interface HeroProps {
   onNavigate: (id: string) => void;
 }
 
-const HERO_PILLARS = [
+const TRUST_BAR_ITEMS = [
   {
-    dots: 1,
-    title: 'Recruitment & Selection',
-    description:
-      'Connecting the right people to the right opportunities through thoughtful talent search.',
+    icon: Users,
+    title: 'PEOPLE-FIRST',
+    description: 'Human-centred solutions for a changing world.',
   },
   {
-    dots: 2,
-    title: 'HR Consultancy',
-    description:
-      'Building stronger people practices, clearer processes and workplace cultures that perform.',
+    icon: Compass,
+    title: 'PURPOSE-LED GROWTH',
+    description: 'Careers and organisations moving forward.',
   },
   {
-    dots: 3,
-    title: 'Career Mentorship',
-    description:
-      'Helping individuals discover strengths and take confident steps towards meaningful goals.',
+    icon: ShieldCheck,
+    title: 'PRACTICAL EXPERTISE',
+    description: 'Clearer people practices and stronger teams.',
   },
   {
-    dots: 4,
-    title: 'Leadership & Wellbeing',
-    description:
-      'Supporting leaders and healthier, connected work environments where people flourish.',
+    icon: TrendingUp,
+    title: 'LASTING PROGRESS',
+    description: 'For ambitious people and growing workplaces.',
   },
 ];
 
@@ -40,164 +41,125 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section
-      id="home"
-      aria-labelledby="hero-heading"
-      className="relative bg-[#FAF8F4] text-[#192F44] overflow-hidden pt-10 sm:pt-14 pb-16 sm:pb-20"
-    >
-      {/* Subtle Vertical Editorial Guide Lines matching reference */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none hidden lg:block max-w-6xl mx-auto absolute inset-y-0 inset-x-0 border-x border-[#192F44]/8"
-      />
-
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Centered Circular Portrait Showcase */}
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: shouldReduceMotion ? 0 : 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mx-auto w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80"
-        >
-          {/* Outer Fine Geometric Ring */}
+    <section id="home" aria-labelledby="hero-heading">
+      {/* Upper Deep Navy Corporate Hero with Blended Right-Side Editorial Photo */}
+      <div className="relative bg-[#102236] text-white overflow-hidden">
+        {/* Right-aligned editorial photography seamlessly blended into dark navy */}
+        {!imageError && (
           <div
             aria-hidden="true"
-            className="absolute -inset-3 rounded-full border border-[#192F44]/15"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute top-6 -right-2 w-3 h-3 rounded-full bg-[#DEC06B] border-2 border-[#FAF8F4]"
-          />
+            className="hidden lg:block absolute inset-y-0 right-0 w-[58%]"
+          >
+            <img
+              src={IMAGES.aboutMentorship}
+              alt=""
+              referrerPolicy="no-referrer"
+              onError={() => setImageError(true)}
+              className="w-full h-full object-cover object-top"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#102236] via-[#102236]/75 to-[#102236]/20" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#102236]/60 via-transparent to-[#102236]/30" />
+          </div>
+        )}
 
-          <div className="w-full h-full rounded-full overflow-hidden bg-[#192F44] border-4 border-white shadow-[0_24px_60px_rgba(25,47,68,0.16)]">
-            {!imageError ? (
-              <img
-                src={IMAGES.heroCollaboration}
-                alt="Diverse African professionals collaborating around a table in a sunlit modern Kampala office"
-                referrerPolicy="no-referrer"
-                onError={() => setImageError(true)}
-                className="w-full h-full object-cover object-center"
-              />
-            ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#385E7E] to-[#192F44] text-white">
-                <Users className="w-10 h-10 text-[#DEC06B] mb-2" aria-hidden="true" />
-                <p className="font-display font-bold text-sm">
-                  {COMPANY.name}
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 min-w-0"
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <span className="w-8 h-px bg-[#DEC06B]" aria-hidden="true" />
+                <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#DEC06B]">
+                  HUMAN POTENTIAL, IN MOTION
                 </p>
               </div>
-            )}
-          </div>
-        </motion.div>
 
-        {/* Centered Oversized Editorial Headline & Subtitle */}
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: shouldReduceMotion ? 0 : 0.45,
-            delay: shouldReduceMotion ? 0 : 0.08,
-            ease: [0.16, 1, 0.3, 1],
-          }}
-          className="text-center max-w-3xl mx-auto -mt-6 sm:-mt-8 relative z-10"
-        >
-          <h1
-            id="hero-heading"
-            className="font-display font-extrabold tracking-tight text-[#192F44] text-balance leading-[1.06] text-[clamp(2.15rem,4.8vw,3.95rem)] mb-5"
-          >
-            Where People Find Purpose.{' '}
-            <span className="text-[#92752C]">And Thrive.</span>
-          </h1>
+              <h1
+                id="hero-heading"
+                className="font-display font-extrabold tracking-tight text-white text-balance leading-[1.08] text-[clamp(2.15rem,4.4vw,3.65rem)] mb-5"
+              >
+                Where People Find Purpose.{' '}
+                <span className="text-[#DEC06B]">And Thrive.</span>
+              </h1>
 
-          <p className="text-base sm:text-lg text-[#4A5D6E] leading-relaxed max-w-2xl mx-auto mb-7">
-            We help people build meaningful careers and help organisations
-            unlock the power of their people. Practical expertise, human
-            connection and progress that lasts.
-          </p>
+              <p className="text-base sm:text-lg text-[#EBF1F6]/90 leading-relaxed max-w-xl mb-8">
+                We help people build meaningful careers and help organisations
+                unlock the power of their people. Practical expertise, human
+                connection and progress that lasts.
+              </p>
 
-          {/* Vertical Gold Capsule Scroll Cue matching reference */}
-          <div className="flex justify-center mb-12">
-            <button
-              type="button"
-              onClick={() => onNavigate('what-we-do')}
-              aria-label="Explore What We Do"
-              className="w-10 h-14 rounded-full bg-[#DEC06B] text-[#192F44] inline-flex flex-col items-center justify-center gap-1 shadow-md hover:bg-[#d3b155] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#192F44]"
-            >
-              <span className="text-[0.55rem] font-display font-extrabold tracking-widest uppercase">
-                GO
-              </span>
-              <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
-          </div>
-        </motion.div>
+              {/* Signature Dual Rectangular Buttons matching reference */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('what-we-do')}
+                  className="min-h-[48px] px-7 py-3 rounded bg-[#B89347] text-white font-display font-bold text-xs sm:text-sm tracking-[0.08em] uppercase inline-flex items-center justify-center hover:bg-[#9E7C38] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DEC06B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#102236]"
+                >
+                  Explore What We Do
+                </button>
 
-        {/* Signature Dark Navy Statement Block with Gold Left Emblem Box */}
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: shouldReduceMotion ? 0 : 0.45,
-            delay: shouldReduceMotion ? 0 : 0.14,
-            ease: [0.16, 1, 0.3, 1],
-          }}
-          className="max-w-4xl mx-auto mb-14"
-        >
-          <div className="relative bg-[#192F44] text-white rounded-md p-6 sm:p-8 lg:px-10 lg:py-8 shadow-[0_20px_50px_rgba(25,47,68,0.18)] flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
-            {/* Gold Emblem Square Box */}
-            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded bg-gradient-to-br from-[#DEC06B] to-[#92752C] p-3 flex flex-col items-center justify-center shrink-0 shadow-lg border border-white/20">
-              <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center p-1.5 mb-1.5">
-                <img
-                  src={OFFICIAL_MARK_SRC}
-                  alt=""
-                  aria-hidden="true"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-contain"
-                />
+                <button
+                  type="button"
+                  onClick={() => onNavigate('who-we-are')}
+                  className="min-h-[48px] px-6 py-3 rounded border border-white/35 bg-white/5 text-white font-display font-bold text-xs sm:text-sm tracking-[0.08em] uppercase inline-flex items-center justify-center gap-2 hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#102236]"
+                >
+                  <span>Discover Utopia Thrive</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
               </div>
-              <span className="font-display font-extrabold text-[0.625rem] tracking-[0.14em] uppercase text-[#192F44]">
-                KAMPALA
-              </span>
-            </div>
+            </motion.div>
 
-            <div className="text-center sm:text-left">
-              <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#DEC06B] mb-2">
-                HUMAN POTENTIAL, IN MOTION
-              </p>
-              <h2 className="font-display font-extrabold text-xl sm:text-2xl text-white leading-snug mb-2">
-                People Are Not Resources. They Are the Possibility.
-              </h2>
-              <p className="text-sm text-[#EBF1F6]/85 leading-relaxed">
-                For ambitious people. For organisations ready to grow across
-                Uganda and beyond.
-              </p>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* 4-Column Horizontal Feature Strip with Signature Dot Progress Indicators */}
-        <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-6 border-t border-[#192F44]/10">
-          {HERO_PILLARS.map((item) => (
-            <div key={item.title} className="space-y-2.5">
-              {/* 4-Dot Gold/Slate Indicator Motif */}
-              <div className="flex items-center gap-1.5" aria-hidden="true">
-                {[1, 2, 3, 4].map((dot) => (
-                  <span
-                    key={dot}
-                    className={`w-2 h-2 rounded-full ${
-                      dot <= item.dots
-                        ? 'bg-[#92752C]'
-                        : 'border border-[#192F44]/25 bg-transparent'
-                    }`}
+            {/* Mobile/Tablet Framed Photo */}
+            <div className="lg:hidden">
+              <div className="rounded-md overflow-hidden border border-white/15 bg-[#192F44] aspect-[16/10] shadow-xl">
+                {!imageError ? (
+                  <img
+                    src={IMAGES.aboutMentorship}
+                    alt="HR consultant and professional smiling while reviewing a career plan together"
+                    referrerPolicy="no-referrer"
+                    onError={() => setImageError(true)}
+                    className="w-full h-full object-cover object-top"
                   />
-                ))}
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center p-6">
+                    <Users className="w-10 h-10 text-[#DEC06B]" aria-hidden="true" />
+                  </div>
+                )}
               </div>
-              <h3 className="font-display font-bold text-sm text-[#192F44]">
-                {item.title}
-              </h3>
-              <p className="text-xs sm:text-[0.8125rem] text-[#4A5D6E] leading-relaxed">
-                {item.description}
-              </p>
             </div>
-          ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom 4-Column White Trust Anchor Bar matching reference */}
+      <div className="bg-white border-b border-[#192F44]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#192F44]/10">
+            {TRUST_BAR_ITEMS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="py-5 sm:px-5 first:sm:pl-0 last:sm:pr-0 flex items-start gap-3.5"
+                >
+                  <span className="w-10 h-10 rounded border border-[#92752C]/30 bg-[#FAF8F4] text-[#92752C] inline-flex items-center justify-center shrink-0">
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="font-display font-extrabold text-xs tracking-[0.08em] uppercase text-[#192F44]">
+                      {item.title}
+                    </h2>
+                    <p className="text-xs text-[#4A5D6E] leading-relaxed mt-0.5">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

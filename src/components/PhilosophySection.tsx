@@ -1,6 +1,7 @@
 import React from 'react';
+import { Quote } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
-import { APPROACH_STEPS } from '../data/utopiaData';
+import { BRAND_VALUES, COMPANY } from '../data/utopiaData';
 
 export const PhilosophySection: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -8,35 +9,29 @@ export const PhilosophySection: React.FC = () => {
   return (
     <section
       aria-labelledby="philosophy-heading"
-      className="bg-gradient-to-br from-[#E2C36D] via-[#D8B457] to-[#C8A143] text-[#192F44] py-16 sm:py-20 lg:py-24"
+      className="bg-white py-16 sm:py-20 lg:py-24"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Centered Editorial Quote matching reference golden testimonial/statement band */}
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-4xl mx-auto text-center mb-14"
-        >
-          <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#192F44]/80 mb-4">
-            UTOPIA THRIVE · PEOPLE • PURPOSE • PROGRESS
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Centered Editorial Statement */}
+        <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-14">
+          <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#7D6221] mb-2.5">
+            BRAND PHILOSOPHY
           </p>
           <h2
             id="philosophy-heading"
-            className="font-display font-extrabold tracking-tight text-[#192F44] text-balance leading-[1.12] text-[clamp(1.75rem,3.6vw,2.85rem)]"
+            className="font-display font-extrabold tracking-tight text-[#192F44] text-balance leading-[1.14] text-[clamp(1.65rem,3.2vw,2.5rem)]"
           >
-            &ldquo;When People Are Given the Right Support, They Don&apos;t Just
-            Perform. They Flourish.&rdquo;
+            When People Are Given the Right Support, They Don&apos;t Just
+            Perform. <span className="text-[#92752C]">They Flourish.</span>
           </h2>
-        </motion.div>
+        </div>
 
-        {/* 4 Steps Grid cleanly anchored inside the Gold Band */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {APPROACH_STEPS.map((step, index) => (
-            <motion.div
-              key={step.number}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+        {/* Three Crisp Bordered Cards matching reference 3-card band */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {BRAND_VALUES.map((value, index) => (
+            <motion.article
+              key={value.number}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{
@@ -44,23 +39,28 @@ export const PhilosophySection: React.FC = () => {
                 delay: shouldReduceMotion ? 0 : index * 0.05,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="rounded-md bg-white/95 text-[#192F44] p-6 shadow-[0_12px_30px_rgba(25,47,68,0.12)] border border-[#192F44]/10 flex flex-col justify-between"
+              className="rounded-md bg-white border border-[#192F44]/10 p-6 sm:p-7 shadow-[0_8px_24px_rgba(16,34,54,0.04)] flex flex-col justify-between"
             >
               <div>
-                <span className="inline-block font-display font-extrabold text-xs tracking-[0.14em] uppercase px-2.5 py-1 rounded bg-[#192F44] text-[#DEC06B] tabular-nums mb-4">
-                  {step.number}
-                </span>
-                <h3 className="font-display font-extrabold text-lg text-[#192F44] mb-1">
-                  {step.title}
+                <Quote
+                  className="w-6 h-6 text-[#DEC06B] mb-4"
+                  aria-hidden="true"
+                />
+                <h3 className="font-display font-extrabold text-lg text-[#192F44] mb-2">
+                  {value.title}
                 </h3>
-                <p className="font-display font-semibold text-sm text-[#385E7E] mb-2">
-                  {step.description}
+                <p className="text-sm sm:text-base text-[#4A5D6E] leading-relaxed">
+                  {value.description}
                 </p>
               </div>
-              <p className="text-xs sm:text-sm text-[#4A5D6E] leading-relaxed">
-                {step.detail}
-              </p>
-            </motion.div>
+
+              <div className="mt-6 pt-4 border-t border-[#192F44]/8 flex items-center justify-between text-xs font-semibold text-[#7D6221]">
+                <span>{COMPANY.name}</span>
+                <span className="tabular-nums text-[#4A5D6E]">
+                  Pillar {value.number}
+                </span>
+              </div>
+            </motion.article>
           ))}
         </div>
       </div>

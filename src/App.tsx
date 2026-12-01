@@ -2,8 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { AnnouncementBar } from './components/AnnouncementBar';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { PurposeBanner } from './components/PurposeBanner';
 import { ServicesSection } from './components/ServicesSection';
+import { AboutSection } from './components/AboutSection';
 import { ApproachSection } from './components/ApproachSection';
 import { PhilosophySection } from './components/PhilosophySection';
 import { ContactSection } from './components/ContactSection';
@@ -73,10 +73,10 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F4] text-[#192F44]">
+    <div className="min-h-screen flex flex-col bg-white text-[#192F44]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#DEC06B] focus:text-[#192F44] focus:font-bold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded focus:bg-[#DEC06B] focus:text-[#102236] focus:font-bold"
       >
         Skip to main content
       </a>
@@ -86,16 +86,16 @@ export default function App() {
 
       <main id="main-content" className="flex-1">
         <Hero onNavigate={navigateToSection} />
-        <PurposeBanner
-          onExploreServices={() => navigateToSection('what-we-do')}
-          onStartConversation={() => navigateToSection('contact')}
-        />
         <ServicesSection onSelectService={handleSelectService} />
+        <AboutSection
+          onExploreApproach={() => navigateToSection('our-approach')}
+        />
         <ApproachSection />
         <PhilosophySection />
         <ContactSection
           preselectedService={selectedService}
           focusTrigger={contactFocusTrigger}
+          onStartConversation={() => navigateToSection('contact')}
         />
       </main>
 

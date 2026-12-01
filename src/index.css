@@ -3,13 +3,12 @@
 @theme {
   --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-obsidian-navy: #101C28;
   --color-navy-deep: #192F44;
   --color-slate-brand: #385E7E;
-  --color-slate-mid: #27455F;
   --color-gold-brand: #92752C;
-  --color-gold-accessible: #7D6221;
+  --color-gold-pill: #C8A64E;
   --color-gold-sun: #DEC06B;
-  --color-gold-warm: #D4B054;
   --color-mist: #EBF1F6;
   --color-ivory: #FAF8F4;
   --color-slate-muted: #4A5D6E;
@@ -24,7 +23,7 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #FAF8F4;
+    background-color: #FFFFFF;
     color: #192F44;
     overflow-x: clip;
   }
@@ -42,4 +41,13 @@
 
 .text-balance {
   text-wrap: balance;
+}
+
+/* Hide horizontal scrollbar on custom carousel while preserving keyboard/wheel/button navigation */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
